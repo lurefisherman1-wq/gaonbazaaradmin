@@ -294,9 +294,10 @@ import {
   doc,
   getDoc,
   collection,
-  onSnapshot
+  onSnapshot,
+  writeBatch,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-
 /* =====================================================
    2. FIREBASE CONFIGURATION AND INITIALIZATION
    IMPORTANT: Paste your existing Firebase API key below.
@@ -687,6 +688,49 @@ $("orderStatusFilter").addEventListener("change",renderOrders);
 /* =====================================================
    8. SHOPKEEPERS
 ===================================================== */
+  async function updateShopApproval(shopId, newStatus) {
+  const shop = data.shops.find(s => s.id === shopId);
+
+  if (!shop) {
+    alert("Shop record not found.");
+    return;
+  }
+
+  if (!shop.ownerUid) {
+    alert("Shop owner UID is missing. Please check the shops document.");
+    return;
+  }
+
+  const action = newStatus === "Approved" ? "approve" : "reject";
+
+  if (!confirm(`Are you sure you want to ${action} ${shop.name || "this shop"}?`)) {
+    return;
+  }
+
+  try {
+    const shopRef = doc(db, "shops", shopId);
+    const userRef = doc(db, "users", shop.ownerUid);
+
+    const batch = writeBatch(db);
+
+    batch.update(shopRef, {
+      status: newStatus,
+      updatedAt: serverTimestamp()
+    });
+
+    batch.update(userRef, {
+      status: newStatus,
+      updatedAt: serverTimestamp()
+    });
+
+    await batch.commit();
+
+    alert(`Shop ${newStatus} successfully.`);
+  } catch (error) {
+    console.error("Shop approval error:", error);
+    alert("Could not update shop status: " + error.message);
+  }
+}
 function renderShops(){
   $("shopCount").textContent=data.shops.length+" Shops";
 
@@ -702,14 +746,44 @@ function renderShops(){
         commissionRate(shop)+"%",
         money(due.sales),
         money(due.due),
-        statusBadge(shop.status||"Active"),
-        '<button class="secondary" data-commission="'+safe(shop.id)+'">Edit Commission</button>'
+            statusBadge(shop.status || "Pending Approval"),
+      `
+        <div class="row">
+          ${
+            String(shop.status || "").toLowerCase() !== "approved" &&
+            String(shop.status || "").toLowerCase() !== "active"
+              ? `<button class="primary" data-approve-shop="${safe(shop.id)}">Approve</button>`
+              : `<span class="badge">Approved</span>`
+          }
+
+          ${
+            String(shop.status || "").toLowerCase() !== "rejected"
+              ? `<button class="danger" data-reject-shop="${safe(shop.id)}">Reject</button>`
+              : `<span class="badge red">Rejected</span>`
+          }
+
+          <button class="secondary" data-commission="${safe(shop.id)}">
+            Edit Commission
+          </button>
+        </div>
+      `
       ];
     })
   );
 
   document.querySelectorAll("[data-commission]").forEach(btn=>{
     btn.addEventListener("click",()=>editCommission(btn.dataset.commission));
+  });
+    document.querySelectorAll("[data-approve-shop]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      updateShopApproval(btn.dataset.approveShop, "Approved");
+    });
+  });
+
+  document.querySelectorAll("[data-reject-shop]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      updateShopApproval(btn.dataset.rejectShop, "Rejected");
+    });
   });
 }
 
