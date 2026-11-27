@@ -367,11 +367,12 @@ let unsubscribeOrders = null;
 let unsubscribeShops = null;
 
 function startFirestoreSync() {
-console.log("Auth UID:", auth.currentUser?.uid);
-console.log("Auth Email:", auth.currentUser?.email);
-console.log("Admin Role:", data.adminRole);
-console.log("Verified Admin UID:", user.uid);
-console.log("Verified Admin Role:", adminData.role);
+  console.log("Auth UID:", auth.currentUser?.uid);
+  console.log("Auth Email:", auth.currentUser?.email);
+
+  // Stop old listeners, if any
+  if (unsubscribeOrders) unsubscribeOrders();
+  if (unsubscribeShops) unsubscribeShops();
   // Stop old listeners, if any
   if (unsubscribeOrders) unsubscribeOrders();
   if (unsubscribeShops) unsubscribeShops();
