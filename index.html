@@ -731,62 +731,73 @@ $("orderStatusFilter").addEventListener("change",renderOrders);
     alert("Could not update shop status: " + error.message);
   }
 }
-function renderShops(){
-  $("shopCount").textContent=data.shops.length+" Shops";
+function renderShops() {
+  $("shopCount").textContent = data.shops.length + " Shops";
 
-  $("shopsTable").innerHTML=tableHTML(
-    ["Shop Name","Owner","Phone","Commission","Delivered Sales","Payable","Status","Action"],
-    data.shops.map(shop=>{
-      const due=shopDue(shop);
+  $("shopsTable").innerHTML = tableHTML(
+    ["Shop Name", "Owner", "Phone", "Commission", "Delivered Sales", "Payable", "Status", "Action"],
+
+    data.shops.map(shop => {
+      const due = shopDue(shop);
+      const status = String(shop.status || "Pending Approval").toLowerCase();
+
+      let approvalButtons = "";
+
+      if (status === "pending approval" || status === "pending") {
+        approvalButtons = `
+          <button type="button" class="primary" data-approve-shop="${safe(shop.id)}">
+            Approve
+          </button>
+          <button type="button" class="danger" data-reject-shop="${safe(shop.id)}">
+            Reject
+          </button>
+        `;
+      } else if (status === "approved" || status === "active") {
+        approvalButtons = `<span class="badge">Approved</span>
+          <button type="button" class="danger" data-reject-shop="${safe(shop.id)}">Reject</button>`;
+      } else if (status === "rejected") {
+        approvalButtons = `<span class="badge red">Rejected</span>
+          <button type="button" class="primary" data-approve-shop="${safe(shop.id)}">Approve</button>`;
+      }
 
       return [
-        safe(shop.name),
-        safe(shop.owner||"—"),
-        safe(shop.phone||"—"),
-        commissionRate(shop)+"%",
+        safe(shop.name || shop.shopName || "—"),
+        safe(shop.ownerName || shop.owner || "—"),
+        safe(shop.phone || "—"),
+        commissionRate(shop) + "%",
         money(due.sales),
         money(due.due),
-            statusBadge(shop.status || "Pending Approval"),
-      `
-        <div class="row">
-          ${
-            String(shop.status || "").toLowerCase() !== "approved" &&
-            String(shop.status || "").toLowerCase() !== "active"
-              ? `<button class="primary" data-approve-shop="${safe(shop.id)}">Approve</button>`
-              : `<span class="badge">Approved</span>`
-          }
-
-          ${
-            String(shop.status || "").toLowerCase() !== "rejected"
-              ? `<button class="danger" data-reject-shop="${safe(shop.id)}">Reject</button>`
-              : `<span class="badge red">Rejected</span>`
-          }
-
-          <button class="secondary" data-commission="${safe(shop.id)}">
-            Edit Commission
-          </button>
-        </div>
-      `
+        statusBadge(shop.status || "Pending Approval"),
+        `
+          <div class="row">
+            ${approvalButtons}
+            <button type="button" class="secondary" data-commission="${safe(shop.id)}">
+              Edit Commission
+            </button>
+          </div>
+        `
       ];
     })
   );
 
-  document.querySelectorAll("[data-commission]").forEach(btn=>{
-    btn.addEventListener("click",()=>editCommission(btn.dataset.commission));
-  });
-    document.querySelectorAll("[data-approve-shop]").forEach(btn => {
+  $("shopsTable").querySelectorAll("[data-approve-shop]").forEach(btn => {
     btn.addEventListener("click", () => {
       updateShopApproval(btn.dataset.approveShop, "Approved");
     });
   });
 
-  document.querySelectorAll("[data-reject-shop]").forEach(btn => {
+  $("shopsTable").querySelectorAll("[data-reject-shop]").forEach(btn => {
     btn.addEventListener("click", () => {
       updateShopApproval(btn.dataset.rejectShop, "Rejected");
     });
   });
-}
 
+  $("shopsTable").querySelectorAll("[data-commission]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      editCommission(btn.dataset.commission);
+    });
+  });
+}
 function editCommission(id){
   const shop=data.shops.find(s=>s.id===id);
   if(!shop)return;
