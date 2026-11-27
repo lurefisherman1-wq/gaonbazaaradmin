@@ -311,11 +311,13 @@ const firebaseConfig = {
   appId: "1:381925642784:web:72c4acd4ac69c6605a6245"
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
+const firebaseApp = initializeApp(firebaseConfig, "GaonBazaarAdmin");
+
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
-console.log("Firebase initialized");
+console.log("GaonBazaar Admin Firebase initialized");
+console.log("Firebase App Name:", firebaseApp.name);
 
 /* =====================================================
    3. GENERAL HELPERS AND LOCAL DEMO DATA
@@ -367,43 +369,54 @@ let data=loadData();
 let unsubscribeOrders = null;
 let unsubscribeShops = null;
 
+function stopFirestoreSync() {
+  if (unsubscribeOrders) {
+    unsubscribeOrders();
+    unsubscribeOrders = null;
+  }
+
+  if (unsubscribeShops) {
+    unsubscribeShops();
+    unsubscribeShops = null;
+  }
+
+  console.log("Firestore listeners stopped");
+}
+
 function startFirestoreSync() {
-  console.log("Auth UID:", auth.currentUser?.uid);
-  console.log("Auth Email:", auth.currentUser?.email);
+  // पहले पुराने listeners बंद करो
+  stopFirestoreSync();
 
-  // Stop old listeners, if any
-  if (unsubscribeOrders) unsubscribeOrders();
-  if (unsubscribeShops) unsubscribeShops();
-  // Stop old listeners, if any
-  if (unsubscribeOrders) unsubscribeOrders();
-  if (unsubscribeShops) unsubscribeShops();
+  console.log("Admin Auth UID:", auth.currentUser?.uid);
+  console.log("Admin Auth Email:", auth.currentUser?.email);
 
-  // Listen to all shops
+  // SHOP SYNC
   unsubscribeShops = onSnapshot(
     collection(db, "shops"),
-    snapshot => {
 
+    snapshot => {
       data.shops = snapshot.docs.map(item => ({
         ...item.data(),
         id: item.id
       }));
 
       renderAll();
-      console.log("Shops synced:", data.shops.length);
 
+      console.log("Shops synced:", data.shops.length);
     },
+
     error => {
       console.error("Shops sync error:", error);
+      console.error("Shops error code:", error.code);
     }
   );
 
-  // Listen to all orders
+  // ORDERS SYNC
   unsubscribeOrders = onSnapshot(
     collection(db, "orders"),
+
     snapshot => {
-
       data.orders = snapshot.docs.map(item => {
-
         const order = item.data();
 
         let orderDate = "";
@@ -418,7 +431,6 @@ function startFirestoreSync() {
 
         return {
           ...order,
-
           id: item.id,
 
           amount: Number(
@@ -437,21 +449,24 @@ function startFirestoreSync() {
             ? "Placed"
             : order.status || "Placed"
         };
-
       });
 
       renderAll();
 
       console.log("Orders synced:", data.orders.length);
-
     },
+
     error => {
       console.error("Orders sync error:", error);
-      alert("Orders could not load. Please check Firestore Rules.");
+      console.error("Orders error code:", error.code);
+
+      alert(
+        "Orders could not load: " +
+        error.message
+      );
     }
   );
 }
-
 function saveData(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
   renderAll();
@@ -1146,43 +1161,49 @@ $("loginForm").addEventListener("submit",async(e)=>{
    19. SECURE ADMIN AUTHENTICATION
 ===================================================== */
 function showApp() {
-    $("loginScreen").classList.add("hidden");
-    $("app").classList.remove("hidden");
+  $("loginScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
 
-    renderAll();
- startFirestoreSync();
+  renderAll();
+  startFirestoreSync();
 }
 
 onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
+    stopFirestoreSync();
+
     $("app").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
+
     return;
   }
 
   try {
-
-    // Check admin role in Firestore
     const adminRef = doc(db, "users", user.uid);
     const adminSnap = await getDoc(adminRef);
 
     if (!adminSnap.exists()) {
       alert("Access Denied: Admin profile not found.");
 
+      stopFirestoreSync();
       await signOut(auth);
       return;
     }
 
     const adminData = adminSnap.data();
 
-console.log("Logged in UID:", user.uid);
-console.log("Admin document data:", adminData);
-console.log("Admin role:", adminData.role);
+    console.log("Logged in UID:", user.uid);
+    console.log("Admin document data:", adminData);
+    console.log("Admin role:", adminData.role);
 
-if (String(adminData.role || "").trim().toLowerCase() !== "admin") {
+    if (
+      String(adminData.role || "").trim().toLowerCase()
+      !== "admin"
+    ) {
       alert("Access Denied: You are not an authorized Admin.");
 
+      stopFirestoreSync();
       await signOut(auth);
       return;
     }
@@ -1192,26 +1213,27 @@ if (String(adminData.role || "").trim().toLowerCase() !== "admin") {
     showApp();
 
   } catch (error) {
-
     console.error("Admin verification error:", error);
 
     alert(
-      "Admin verification failed. Please check your Firebase connection and Firestore Rules."
+      "Admin verification failed: " +
+      error.message
     );
 
+    stopFirestoreSync();
     await signOut(auth);
   }
-
 });
 /* =====================================================
    20. LOGOUT
 ===================================================== */
-$("logoutBtn").addEventListener("click",async()=>{
-  try{
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    stopFirestoreSync();
     await signOut(auth);
-  }catch(error){
-    console.error("Logout Error:",error);
-    alert("Logout failed: "+error.message);
+  } catch (error) {
+    console.error("Logout Error:", error);
+    alert("Logout failed: " + error.message);
   }
 });
 
