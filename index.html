@@ -22,7 +22,6 @@ body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
 .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
 .login-card{background:white;padding:32px;border-radius:18px;width:100%;max-width:400px;box-shadow:0 10px 35px #153c2b12}
 .logo{font-size:25px;font-weight:800;color:var(--green);margin-bottom:8px}
@@ -38,7 +37,6 @@ button{cursor:pointer}
 .full{width:100%}
 button:disabled{opacity:.6;cursor:not-allowed}
 .login-hint{background:#f2f7f3;padding:12px;border-radius:9px;font-size:12px;line-height:1.7}
-
 .app{min-height:100vh}
 .sidebar{width:245px;background:var(--dark);color:white;position:fixed;inset:0 auto 0 0;padding:22px 15px;z-index:10;overflow-y:auto}
 .brand{font-size:22px;font-weight:800;padding:5px 10px 25px}
@@ -292,10 +290,7 @@ td{color:var(--text)}
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, collection, onSnapshot,
-  writeBatch, addDoc, deleteDoc, updateDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, collection, onSnapshot, writeBatch, addDoc, deleteDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCuSO-U8o1QYUSR2Ay-mBb7orjgLj4H448",
@@ -311,7 +306,6 @@ const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
 const $ = id => document.getElementById(id);
-
 const money = value => "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
 const today = () => {
@@ -320,24 +314,12 @@ const today = () => {
   return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 10);
 };
 
-const extractDateStr = raw => {
-  if (!raw) return "";
-  if (raw?.toDate) return raw.toDate().toISOString().slice(0, 10);
-  if (typeof raw === "object" && typeof raw.seconds === "number") {
-    return new Date(raw.seconds * 1000).toISOString().slice(0, 10);
-  }
-  return String(raw).slice(0, 10);
-};
-
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
 
 function emptyData() {
-  return {
-    settings: { defaultRate: 5 },
-    shops: [], partners: [], orders: [], users: [], expenses: [], settlements: []
-  };
+  return { settings: { defaultRate: 5 }, shops: [], partners: [], orders: [], users: [], expenses: [], settlements: [] };
 }
 
 const STORAGE_KEY = "gaonbazaar_owner_v3";
@@ -371,6 +353,16 @@ function showError(section, error) {
   }
 }
 
+function extractOrderDate(order) {
+  if (order.createdAt?.toDate) {
+    const d = order.createdAt.toDate();
+    const offset = d.getTimezoneOffset();
+    return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 10);
+  }
+  if (order.createdAt) return String(order.createdAt).slice(0, 10);
+  return order.date || "";
+}
+
 function startFirestoreSync() {
   stopFirestoreSync();
   if (!auth.currentUser || !authVerified) return;
@@ -383,14 +375,13 @@ function startFirestoreSync() {
   listeners.push(onSnapshot(collection(db, "orders"), snapshot => {
     data.orders = snapshot.docs.map(item => {
       const order = item.data();
-      const createdDate = extractDateStr(order.createdAt);
       return {
         ...order,
         id: item.id,
         amount: Number(order.subtotal ?? order.amount ?? order.total ?? 0),
         deliveryCharge: Number(order.deliveryFee ?? order.deliveryCharge ?? 0),
         payout: Number(order.payout || 0),
-        date: order.date || createdDate || "",
+        date: extractOrderDate(order),
         status: order.status || "Order Placed"
       };
     });
@@ -459,12 +450,14 @@ onAuthStateChanged(auth, async user => {
       await signOut(auth);
       return;
     }
+
     const adminData = adminSnap.data();
     if (String(adminData.role || "").trim().toLowerCase() !== "admin") {
       alert("Access Denied: This account is not an Admin.");
       await signOut(auth);
       return;
     }
+
     authVerified = true;
     showApp();
   } catch (error) {
@@ -505,7 +498,7 @@ function commissionRate(shop) {
 function commissionFor(order) {
   if (order.commission !== undefined) return Number(order.commission);
   const shop = data.shops.find(s => s.id === order.shopId);
-  return orderAmount(order) * commissionRate(shop) / 100;
+  return (orderAmount(order) * commissionRate(shop)) / 100;
 }
 
 function payoutFor(order) {
@@ -532,7 +525,9 @@ function shopDue(shop) {
   const done = deliveredOrders().filter(o => o.shopId === shop.id);
   const sales = sum(done, orderAmount);
   const commission = sum(done, commissionFor);
-  const paid = data.settlements.filter(s => s.shopId === shop.id).reduce((a, s) => a + Number(s.amount || 0), 0);
+  const paid = data.settlements
+    .filter(s => s.shopId === shop.id)
+    .reduce((a, s) => a + Number(s.amount || 0), 0);
   return { sales, commission, paid, due: sales - commission - paid };
 }
 
@@ -572,6 +567,7 @@ function showPage(name) {
   document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
   const page = $("page-" + name);
   if (page) page.classList.add("active");
+
   document.querySelectorAll("[data-page]").forEach(button => {
     button.classList.toggle("active", button.dataset.page === name);
   });
@@ -592,12 +588,8 @@ function showPage(name) {
   if (name === "reports") renderReports();
 }
 
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-document.querySelectorAll("[data-go]").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.go));
-});
+document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
 $("menuBtn").addEventListener("click", () => $("mobileNav").scrollIntoView({ behavior: "smooth", block: "end" }));
 
 function renderDashboard() {
@@ -618,10 +610,7 @@ function renderDashboard() {
   $("statProfit").textContent = money(commission + delivery - payout - expenses);
   $("statPending").textContent = money(pending);
 
-  const recent = [...data.orders]
-    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
-    .slice(0, 6);
-
+  const recent = [...data.orders].sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 6);
   $("recentOrders").innerHTML = tableHTML(
     ["Order ID", "Customer", "Shop", "Amount", "Status", "Date"],
     recent.map(o => [
@@ -640,13 +629,7 @@ function renderOrders() {
   const status = $("orderStatusFilter").value;
 
   const filtered = data.orders.filter(o => {
-    const text = (
-      String(o.id || "") + " " +
-      String(o.customerName || "") + " " +
-      String(o.customerPhone || "") + " " +
-      shopName(o.shopId) + " " +
-      partnerName(o)
-    ).toLowerCase();
+    const text = (String(o.id || "") + " " + String(o.customerName || "") + " " + String(o.customerPhone || "") + " " + shopName(o.shopId) + " " + partnerName(o)).toLowerCase();
     return text.includes(search) && (status === "all" || o.status === status);
   });
 
@@ -673,7 +656,7 @@ async function updateShopApproval(shopId, newStatus) {
   const shop = data.shops.find(s => s.id === shopId);
   if (!shop) return alert("Shop record not found.");
   if (!shop.ownerUid) return alert("Shop owner UID is missing.");
-  if (!confirm(`Are you sure you want to ${newStatus}${shop.name || shop.shopName || "this shop"}?`)) return;
+  if (!confirm(`Are you sure you want to ${newStatus} ${shop.name || shop.shopName || "this shop"}?`)) return;
 
   try {
     const batch = writeBatch(db);
@@ -695,6 +678,333 @@ function renderShops() {
       const due = shopDue(shop);
       const status = String(shop.status || "Pending Approval").toLowerCase();
       let actions = "";
-
       if (status === "pending approval" || status === "pending") {
-        actions = `<button class="primary" data-approve-shop="${safe(shop.id)}">Approve</button><button class="danger" data-reject-shop="${safe(shop.id)}">Reject
+        actions = `<button class="primary" data-approve-shop="${safe(shop.id)}">Approve</button><button class="danger" data-reject-shop="${safe(shop.id)}">Reject</button>`;
+      } else if (status === "approved" || status === "active") {
+        actions = `<span class="badge">Approved</span><button class="danger" data-reject-shop="${safe(shop.id)}">Reject</button>`;
+      } else if (status === "rejected") {
+        actions = `<span class="badge red">Rejected</span><button class="primary" data-approve-shop="${safe(shop.id)}">Approve</button>`;
+      }
+
+      return [
+        safe(shop.name || shop.shopName || "—"),
+        safe(shop.ownerName || shop.owner || "—"),
+        safe(shop.phone || "—"),
+        commissionRate(shop) + "%",
+        money(due.sales),
+        money(due.due),
+        statusBadge(shop.status || "Pending Approval"),
+        `<div class="row">${actions}<button class="secondary" data-commission="${safe(shop.id)}">Commission</button></div>`
+      ];
+    })
+  );
+
+  $("shopsTable").querySelectorAll("[data-approve-shop]").forEach(b => b.addEventListener("click", () => updateShopApproval(b.dataset.approveShop, "Approved")));
+  $("shopsTable").querySelectorAll("[data-reject-shop]").forEach(b => b.addEventListener("click", () => updateShopApproval(b.dataset.rejectShop, "Rejected")));
+  $("shopsTable").querySelectorAll("[data-commission]").forEach(b => b.addEventListener("click", () => editCommission(b.dataset.commission)));
+}
+
+function editCommission(id) {
+  const shop = data.shops.find(s => s.id === id);
+  if (!shop) return;
+
+  openModal(
+    "Shop Commission",
+    `
+      <div class="field"><label>Shop Name</label><input value="${safe(shop.name || shop.shopName)}" disabled></div>
+      <div class="field"><label>Commission Percentage</label><input id="commissionInput" type="number" min="0" max="100" step="0.1" value="${commissionRate(shop)}"></div>
+    `,
+    async () => {
+      const rate = Number($("commissionInput").value);
+      if (!Number.isFinite(rate) || rate < 0 || rate > 100) {
+        alert("Enter commission between 0 and 100.");
+        return false;
+      }
+      await updateDoc(doc(db, "shops", id), { commissionRate: rate, updatedAt: serverTimestamp() });
+      alert("Commission updated successfully.");
+      return true;
+    }
+  );
+}
+
+async function updatePartnerStatus(partnerId, newStatus) {
+  if (!confirm("Are you sure you want to " + newStatus + " this delivery partner?")) return;
+  try {
+    await updateDoc(doc(db, "deliveryPartners", partnerId), { status: newStatus, updatedAt: serverTimestamp() });
+    alert("Delivery partner " + newStatus + " successfully.");
+  } catch (error) {
+    console.error(error);
+    alert("Partner update failed: " + error.message);
+  }
+}
+
+function renderPartners() {
+  $("partnerCount").textContent = data.partners.length + " Partners";
+  $("partnersTable").innerHTML = tableHTML(
+    ["Partner Name", "Phone", "Vehicle", "Completed Deliveries", "Total Payout", "Status", "Action"],
+    data.partners.map(p => {
+      const orders = data.orders.filter(o => (o.deliveryPartnerUid || o.partnerId) === p.id && isDelivered(o));
+      const status = String(p.status || "Pending Approval").toLowerCase();
+      let action = "";
+      if (status === "pending approval" || status === "pending") {
+        action = `<button class="primary" data-approve-partner="${safe(p.id)}">Approve</button><button class="danger" data-reject-partner="${safe(p.id)}">Reject</button>`;
+      } else if (status === "approved" || status === "active") {
+        action = `<span class="badge">Approved</span><button class="danger" data-reject-partner="${safe(p.id)}">Reject</button>`;
+      } else if (status === "rejected") {
+        action = `<button class="primary" data-approve-partner="${safe(p.id)}">Approve</button>`;
+      }
+
+      return [
+        safe(p.name || p.fullName || "—"),
+        safe(p.phone || "—"),
+        safe(p.vehicle || p.vehicleType || "—"),
+        orders.length,
+        money(sum(orders, payoutFor)),
+        statusBadge(p.status || "Pending Approval"),
+        action
+      ];
+    })
+  );
+
+  $("partnersTable").querySelectorAll("[data-approve-partner]").forEach(b => b.addEventListener("click", () => updatePartnerStatus(b.dataset.approvePartner, "Approved")));
+  $("partnersTable").querySelectorAll("[data-reject-partner]").forEach(b => b.addEventListener("click", () => updatePartnerStatus(b.dataset.rejectPartner, "Rejected")));
+}
+
+function openModal(title, body, onSave) {
+  $("modalRoot").innerHTML = `
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal">
+        <h2>${safe(title)}</h2>
+        <div>${body}</div>
+        <div class="modal-actions">
+          <button class="secondary" id="modalCancel">Cancel</button>
+          <button class="primary" id="modalSave">Save</button>
+        </div>
+      </div>
+    </div>
+  `;
+  $("modalCancel").onclick = closeModal;
+  $("modalBackdrop").addEventListener("click", event => {
+    if (event.target.id === "modalBackdrop") closeModal();
+  });
+  $("modalSave").onclick = async () => {
+    const button = $("modalSave");
+    button.disabled = true;
+    button.textContent = "Saving...";
+    try {
+      const result = await onSave();
+      if (result !== false) closeModal();
+    } catch (error) {
+      console.error(error);
+      alert("Operation failed: " + error.message);
+    } finally {
+      if ($("modalSave")) {
+        $("modalSave").disabled = false;
+        $("modalSave").textContent = "Save";
+      }
+    }
+  };
+}
+
+function closeModal() {
+  $("modalRoot").innerHTML = "";
+}
+
+$("addExpenseBtn").addEventListener("click", () => {
+  openModal(
+    "Add Platform Expense",
+    `
+      <div class="field"><label>Expense Category</label><select id="expenseCategory"><option>Marketing</option><option>Software</option><option>Operations</option><option>Salary</option><option>Office</option><option>Other</option></select></div>
+      <div class="field"><label>Description</label><input id="expenseDescription" placeholder="Enter expense details"></div>
+      <div class="field"><label>Amount (₹)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label>Date</label><input id="expenseDate" type="date" value="${today()}"></div>
+    `,
+    async () => {
+      const amount = Number($("expenseAmount").value);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Enter a valid expense amount.");
+        return false;
+      }
+      await addDoc(collection(db, "expenses"), {
+        category: $("expenseCategory").value,
+        description: $("expenseDescription").value.trim(),
+        amount,
+        date: $("expenseDate").value || today(),
+        createdAt: serverTimestamp()
+      });
+      alert("Expense saved successfully.");
+      return true;
+    }
+  );
+});
+
+function renderExpenses() {
+  $("expensesTable").innerHTML = tableHTML(
+    ["Date", "Category", "Description", "Amount", "Action"],
+    data.expenses.map(e => [
+      safe(e.date || "—"),
+      safe(e.category || "Other"),
+      safe(e.description || "—"),
+      money(e.amount),
+      `<button class="danger" data-delete-expense="${safe(e.id)}">Delete</button>`
+    ])
+  );
+  $("expensesTable").querySelectorAll("[data-delete-expense]").forEach(b => {
+    b.addEventListener("click", async () => {
+      if (!confirm("Delete this expense?")) return;
+      await deleteDoc(doc(db, "expenses", b.dataset.deleteExpense));
+      alert("Expense deleted successfully.");
+    });
+  });
+}
+
+function renderSettlements() {
+  $("settlementsTable").innerHTML = tableHTML(
+    ["Shop", "Delivered Sales", "Commission", "Already Paid", "Balance Due", "Action"],
+    data.shops.map(shop => {
+      const due = shopDue(shop);
+      return [
+        safe(shop.name || shop.shopName || "—"),
+        money(due.sales),
+        money(due.commission),
+        money(due.paid),
+        money(due.due),
+        due.due > 0 ? `<button class="primary" data-pay-shop="${safe(shop.id)}">Record Payment</button>` : `<span class="badge">Settled</span>`
+      ];
+    })
+  );
+  $("settlementsTable").querySelectorAll("[data-pay-shop]").forEach(b => b.addEventListener("click", () => recordPayment(b.dataset.payShop)));
+}
+
+function recordPayment(id) {
+  const shop = data.shops.find(s => s.id === id);
+  if (!shop) return;
+  const due = shopDue(shop).due;
+  if (due <= 0) return alert("No pending payment.");
+
+  openModal(
+    "Record Shopkeeper Payment",
+    `
+      <p>Shop: <b>${safe(shop.name || shop.shopName)}</b></p>
+      <p>Current Balance: <b>${money(due)}</b></p>
+      <div class="field"><label>Payment Amount (₹)</label><input id="paymentAmount" type="number" min="0.01" max="${due}" step="0.01" value="${due}"></div>
+      <div class="field"><label>Payment Reference</label><input id="paymentReference" placeholder="UPI / Bank reference"></div>
+      <div class="notice warning">Record this payment only after the actual transfer to the shopkeeper has been completed.</div>
+    `,
+    async () => {
+      const amount = Number($("paymentAmount").value);
+      if (!Number.isFinite(amount) || amount <= 0 || amount > due) {
+        alert("Enter a valid payment amount.");
+        return false;
+      }
+      await addDoc(collection(db, "settlements"), {
+        shopId: id,
+        shopName: shop.name || shop.shopName || "",
+        amount,
+        reference: $("paymentReference").value.trim(),
+        date: today(),
+        createdAt: serverTimestamp()
+      });
+      alert("Shopkeeper payment recorded successfully.");
+      return true;
+    }
+  );
+}
+
+function dateMatches(date, period) {
+  if (period === "all") return true;
+  const d = String(date || "").slice(0, 10);
+  const t = today();
+  if (period === "today") return d === t;
+  if (period === "month") return d.slice(0, 7) === t.slice(0, 7);
+  if (period === "year") return d.slice(0, 4) === t.slice(0, 4);
+  return true;
+}
+
+function reportOrders() {
+  const period = $("reportPeriod").value;
+  return data.orders.filter(o => dateMatches(o.date, period));
+}
+
+function renderReports() {
+  const orders = reportOrders();
+  const done = deliveredOrders(orders);
+  const expenses = data.expenses.filter(e => dateMatches(e.date, $("reportPeriod").value));
+  const sales = sum(done, orderAmount);
+  const commission = sum(done, commissionFor);
+  const delivery = sum(done, deliveryFor);
+  const payout = sum(done, payoutFor);
+  const expense = platformExpenses(expenses);
+  const profit = commission + delivery - payout - expense;
+
+  $("reportOrders").textContent = orders.length;
+  $("reportSales").textContent = money(sales);
+  $("reportCommission").textContent = money(commission);
+  $("reportProfit").textContent = money(profit);
+
+  $("reportDetails").innerHTML = tableHTML(
+    ["Business Metric", "Amount"],
+    [
+      ["Total Orders", String(orders.length)],
+      ["Delivered Orders", String(done.length)],
+      ["Delivered Shop Sales", money(sales)],
+      ["Platform Commission", money(commission)],
+      ["Delivery Charges Collected", money(delivery)],
+      ["Delivery Partner Payout", money(payout)],
+      ["Platform Expenses", money(expense)],
+      ["Estimated Platform Profit", money(profit)]
+    ]
+  );
+}
+
+$("reportPeriod").addEventListener("change", renderReports);
+
+$("exportCsvBtn").addEventListener("click", () => {
+  const orders = reportOrders();
+  const rows = [["Order ID", "Customer", "Shop", "Amount", "Delivery Charge", "Commission", "Partner Payout", "Status", "Date"]];
+  orders.forEach(o => {
+    rows.push([o.id, o.customerName || "", shopName(o.shopId), orderAmount(o), deliveryFor(o), commissionFor(o), payoutFor(o), o.status || "", o.date || ""]);
+  });
+  const csv = rows.map(row => row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")).join("\n");
+  downloadFile("gaonbazaar-orders-report.csv", "\uFEFF" + csv, "text/csv;charset=utf-8;");
+});
+
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$("saveSettingsBtn").addEventListener("click", () => {
+  const rate = Number($("defaultRate").value);
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100) return alert("Commission must be between 0 and 100.");
+  data.settings.defaultRate = rate;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  renderAll();
+  alert("Default commission saved in this browser.");
+});
+
+$("backupBtn").addEventListener("click", () => {
+  downloadFile("gaonbazaar-owner-backup.json", JSON.stringify(data, null, 2), "application/json");
+});
+
+function renderAll() {
+  if (!$("app")) return;
+  $("defaultRate").value = data.settings.defaultRate;
+  renderDashboard();
+  renderOrders();
+  renderShops();
+  renderPartners();
+  renderExpenses();
+  renderSettlements();
+  renderReports();
+}
+</script>
+</body>
+</html>
