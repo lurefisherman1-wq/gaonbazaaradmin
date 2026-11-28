@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,280 +18,71 @@
   --orange:#d88a20;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text)
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-.login-wrap{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px
-}
-.login-card{
-  background:white;
-  padding:32px;
-  border-radius:18px;
-  width:100%;
-  max-width:400px;
-  box-shadow:0 10px 35px #153c2b12
-}
-.logo{
-  font-size:25px;
-  font-weight:800;
-  color:var(--green);
-  margin-bottom:8px
-}
-.login-card p{
-  color:var(--muted);
-  line-height:1.5
-}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:white;padding:32px;border-radius:18px;width:100%;max-width:400px;box-shadow:0 10px 35px #153c2b12}
+.logo{font-size:25px;font-weight:800;color:var(--green);margin-bottom:8px}
+.login-card p{color:var(--muted);line-height:1.5}
 .field{margin:16px 0}
-.field label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:7px
-}
-.field input,.field select,.search{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:white;
-  outline:none
-}
-.field input:focus,.field select:focus,.search:focus{
-  border-color:var(--green)
-}
-.primary,.secondary,.danger{
-  border:0;
-  border-radius:9px;
-  padding:11px 15px;
-  font-weight:700
-}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.search{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;outline:none}
+.field input:focus,.field select:focus,.search:focus{border-color:var(--green)}
+.primary,.secondary,.danger{border:0;border-radius:9px;padding:11px 15px;font-weight:700}
 .primary{background:var(--green);color:white}
 .secondary{background:#e9f4ed;color:var(--green)}
 .danger{background:#fff0f0;color:var(--red)}
 .full{width:100%}
 button:disabled{opacity:.6;cursor:not-allowed}
-.login-hint{
-  background:#f2f7f3;
-  padding:12px;
-  border-radius:9px;
-  font-size:12px;
-  line-height:1.7
-}
+.login-hint{background:#f2f7f3;padding:12px;border-radius:9px;font-size:12px;line-height:1.7}
 
 .app{min-height:100vh}
-.sidebar{
-  width:245px;
-  background:var(--dark);
-  color:white;
-  position:fixed;
-  inset:0 auto 0 0;
-  padding:22px 15px;
-  z-index:10;
-  overflow-y:auto
-}
-.brand{
-  font-size:22px;
-  font-weight:800;
-  padding:5px 10px 25px
-}
-.brand small{
-  display:block;
-  font-size:11px;
-  color:#a8c8b6;
-  font-weight:400;
-  margin-top:5px
-}
-.nav-label{
-  font-size:10px;
-  color:#9bb8a7;
-  padding:12px 10px 7px;
-  text-transform:uppercase;
-  letter-spacing:1px
-}
-.nav button{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:#d5e5dc;
-  text-align:left;
-  padding:12px;
-  border-radius:9px;
-  margin:2px 0
-}
-.nav button:hover,.nav button.active{
-  background:#ffffff1b;
-  color:white
-}
-.main{
-  margin-left:245px;
-  padding:25px;
-  max-width:1600px
-}
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:25px
-}
+.sidebar{width:245px;background:var(--dark);color:white;position:fixed;inset:0 auto 0 0;padding:22px 15px;z-index:10;overflow-y:auto}
+.brand{font-size:22px;font-weight:800;padding:5px 10px 25px}
+.brand small{display:block;font-size:11px;color:#a8c8b6;font-weight:400;margin-top:5px}
+.nav-label{font-size:10px;color:#9bb8a7;padding:12px 10px 7px;text-transform:uppercase;letter-spacing:1px}
+.nav button{width:100%;border:0;background:transparent;color:#d5e5dc;text-align:left;padding:12px;border-radius:9px;margin:2px 0}
+.nav button:hover,.nav button.active{background:#ffffff1b;color:white}
+.main{margin-left:245px;padding:25px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
 .topbar h1{font-size:25px;margin:0}
-.topbar p{
-  color:var(--muted);
-  font-size:13px;
-  margin:6px 0 0
-}
-.top-actions{
-  display:flex;
-  gap:8px;
-  align-items:center
-}
+.topbar p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.top-actions{display:flex;gap:8px;align-items:center}
 .menu-btn{display:none}
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:18px;
-  box-shadow:0 2px 8px #153c2b05
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-  margin-bottom:18px
-}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:18px;box-shadow:0 2px 8px #153c2b05}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .stat-title{font-size:12px;color:var(--muted)}
-.stat-value{
-  font-size:25px;
-  font-weight:800;
-  margin:12px 0 5px
-}
+.stat-value{font-size:25px;font-weight:800;margin:12px 0 5px}
 .stat-note{font-size:11px;color:var(--muted)}
-.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:20px 0 13px
-}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 13px}
 .section-head h2{font-size:18px;margin:0}
-.grid2{
-  display:grid;
-  grid-template-columns:1.4fr 1fr;
-  gap:15px
-}
 .table-wrap{overflow-x:auto}
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:650px
-}
-th,td{
-  text-align:left;
-  padding:13px 10px;
-  border-bottom:1px solid var(--border);
-  font-size:12px
-}
-th{
-  color:var(--muted);
-  font-weight:700;
-  background:#fbfdfb
-}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted);font-weight:700;background:#fbfdfb}
 td{color:var(--text)}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:700;
-  background:#eaf5ee;
-  color:var(--green)
-}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#eaf5ee;color:var(--green)}
 .badge.red{background:#fff0f0;color:var(--red)}
 .badge.orange{background:#fff5e6;color:#a86a0c}
 .muted{color:var(--muted)}
-.empty{
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7
-}
-.empty strong{
-  display:block;
-  color:var(--text);
-  font-size:15px;
-  margin-bottom:5px
-}
-.notice{
-  padding:12px 14px;
-  background:#edf6f0;
-  border:1px solid #d7eadc;
-  border-radius:10px;
-  color:#315c42;
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:15px
-}
-.warning{
-  background:#fff7e9;
-  border-color:#f1dfbb;
-  color:#805b1b
-}
-.row{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap
-}
-.row .field{flex:1;min-width:140px}
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 14px
-}
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:#0007;
-  z-index:30;
-  display:grid;
-  place-items:center;
-  padding:15px
-}
-.modal{
-  background:white;
-  width:100%;
-  max-width:470px;
-  padding:22px;
-  border-radius:15px;
-  max-height:90vh;
-  overflow:auto
-}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px;line-height:1.7}
+.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
+.notice{padding:12px 14px;background:#edf6f0;border:1px solid #d7eadc;border-radius:10px;color:#315c42;font-size:12px;line-height:1.6;margin-bottom:15px}
+.warning{background:#fff7e9;border-color:#f1dfbb;color:#805b1b}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:#0007;z-index:30;display:grid;place-items:center;padding:15px}
+.modal{background:white;width:100%;max-width:470px;padding:22px;border-radius:15px;max-height:90vh;overflow:auto}
 .modal h2{margin:0 0 15px;font-size:19px}
-.modal-actions{
-  display:flex;
-  justify-content:flex-end;
-  gap:8px;
-  margin-top:18px
-}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .page{display:none}
 .page.active{display:block}
 .mobile-nav{display:none}
 
 @media(max-width:1000px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid2{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   .sidebar{display:none}
@@ -301,32 +91,9 @@ td{color:var(--text)}
   .topbar h1{font-size:20px}
   .topbar{align-items:flex-start}
   .top-actions{flex-wrap:wrap;justify-content:flex-end}
-  .mobile-nav{
-    display:flex;
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    background:var(--dark);
-    z-index:20;
-    overflow-x:auto;
-    padding:7px
-  }
-  .mobile-nav button{
-    flex:1;
-    min-width:65px;
-    background:transparent;
-    color:#d5e5dc;
-    border:0;
-    padding:9px 4px;
-    font-size:10px
-  }
-  .mobile-nav button.active{
-    color:white;
-    background:#ffffff20;
-    border-radius:8px
-  }
-  .form-grid{grid-template-columns:1fr}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--dark);z-index:20;overflow-x:auto;padding:7px}
+  .mobile-nav button{flex:1;min-width:65px;background:transparent;color:#d5e5dc;border:0;padding:9px 4px;font-size:10px}
+  .mobile-nav button.active{color:white;background:#ffffff20;border-radius:8px}
   .stats{gap:9px}
   .stat-value{font-size:21px}
 }
@@ -335,202 +102,94 @@ td{color:var(--text)}
 
 <body>
 
-<!-- ADMIN LOGIN -->
-
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
-
     <div class="logo">GaonBazaar</div>
-
     <h2>Owner Admin Login</h2>
-
-    <p>
-      Manage marketplace operations, shopkeepers,
-      delivery partners, orders and finances.
-    </p>
+    <p>Manage marketplace operations, shopkeepers, delivery partners, orders and finances.</p>
 
     <form id="loginForm">
-
       <div class="field">
         <label>Email Address</label>
-        <input
-          id="loginEmail"
-          type="email"
-          required
-          autocomplete="username"
-          placeholder="Enter admin email">
+        <input id="loginEmail" type="email" required autocomplete="username" placeholder="Enter admin email">
       </div>
-
       <div class="field">
         <label>Password</label>
-        <input
-          id="loginPassword"
-          type="password"
-          required
-          autocomplete="current-password"
-          placeholder="Enter password">
+        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
       </div>
-
-      <button
-        class="primary full"
-        id="loginButton"
-        type="submit">
-        Login to Dashboard
-      </button>
-
+      <button class="primary full" id="loginButton" type="submit">Login to Dashboard</button>
     </form>
 
     <div class="login-hint" style="margin-top:17px">
-      Sign in using the Owner Admin account created
-      in Firebase Authentication.
+      Sign in using the Owner Admin account created in Firebase Authentication.
     </div>
-
   </div>
 </div>
 
-<!-- MAIN APPLICATION -->
-
 <div id="app" class="app hidden">
-
-  <!-- SIDEBAR -->
-
   <aside class="sidebar">
-
-    <div class="brand">
-      GaonBazaar
-      <small>OWNER ADMIN PANEL</small>
-    </div>
-
+    <div class="brand">GaonBazaar<small>OWNER ADMIN PANEL</small></div>
     <div class="nav" id="sideNav">
-
       <div class="nav-label">Main Menu</div>
-
       <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
       <button data-page="orders">▤ &nbsp; Orders & Sales</button>
       <button data-page="shops">▣ &nbsp; Shopkeepers</button>
       <button data-page="partners">♙ &nbsp; Delivery Partners</button>
 
       <div class="nav-label">Finance</div>
-
       <button data-page="expenses">₹ &nbsp; Expenses</button>
       <button data-page="settlements">⇄ &nbsp; Settlements</button>
       <button data-page="reports">▥ &nbsp; Reports</button>
 
       <div class="nav-label">System</div>
-
       <button data-page="settings">⚙ &nbsp; Settings</button>
-
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
-
   <main class="main">
-
     <header class="topbar">
-
       <div class="row">
-
         <button class="secondary menu-btn" id="menuBtn">☰</button>
-
         <div>
           <h1 id="pageTitle">Dashboard</h1>
           <p>GaonBazaar marketplace overview</p>
         </div>
-
       </div>
-
       <div class="top-actions">
         <span class="badge">Owner Admin</span>
         <button class="secondary" id="logoutBtn">Logout</button>
       </div>
-
     </header>
 
-    <!-- DASHBOARD -->
-
     <section id="page-dashboard" class="page active">
-
       <div class="stats">
-
-        <div class="card">
-          <div class="stat-title">Total Orders</div>
-          <div class="stat-value" id="statOrders">0</div>
-          <div class="stat-note">All order statuses</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Shop Sales</div>
-          <div class="stat-value" id="statSales">₹0</div>
-          <div class="stat-note">Delivered orders</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Platform Commission</div>
-          <div class="stat-value" id="statCommission">₹0</div>
-          <div class="stat-note">Delivered orders</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Delivery Charges</div>
-          <div class="stat-value" id="statDelivery">₹0</div>
-          <div class="stat-note">Collected from customers</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Partner Payout</div>
-          <div class="stat-value" id="statPayout">₹0</div>
-          <div class="stat-note">Delivery partner earnings</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Platform Expenses</div>
-          <div class="stat-value" id="statExpenses">₹0</div>
-          <div class="stat-note">Recorded expenses</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Platform Profit</div>
-          <div class="stat-value" id="statProfit">₹0</div>
-          <div class="stat-note">Estimated platform profit</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Pending Shop Settlements</div>
-          <div class="stat-value" id="statPending">₹0</div>
-          <div class="stat-note">Shopkeeper payable</div>
-        </div>
-
+        <div class="card"><div class="stat-title">Total Orders</div><div class="stat-value" id="statOrders">0</div><div class="stat-note">All order statuses</div></div>
+        <div class="card"><div class="stat-title">Shop Sales</div><div class="stat-value" id="statSales">₹0</div><div class="stat-note">Delivered orders</div></div>
+        <div class="card"><div class="stat-title">Platform Commission</div><div class="stat-value" id="statCommission">₹0</div><div class="stat-note">Delivered orders</div></div>
+        <div class="card"><div class="stat-title">Delivery Charges</div><div class="stat-value" id="statDelivery">₹0</div><div class="stat-note">Collected from customers</div></div>
+        <div class="card"><div class="stat-title">Partner Payout</div><div class="stat-value" id="statPayout">₹0</div><div class="stat-note">Delivery partner earnings</div></div>
+        <div class="card"><div class="stat-title">Platform Expenses</div><div class="stat-value" id="statExpenses">₹0</div><div class="stat-note">Recorded expenses</div></div>
+        <div class="card"><div class="stat-title">Platform Profit</div><div class="stat-value" id="statProfit">₹0</div><div class="stat-note">Estimated platform profit</div></div>
+        <div class="card"><div class="stat-title">Pending Shop Settlements</div><div class="stat-value" id="statPending">₹0</div><div class="stat-note">Shopkeeper payable</div></div>
       </div>
 
       <div class="section-head">
         <h2>Recent Orders</h2>
         <button class="secondary" data-go="orders">View All</button>
       </div>
-
       <div class="card" id="recentOrders"></div>
-
     </section>
 
-    <!-- ORDERS -->
-
     <section id="page-orders" class="page">
-
       <div class="card">
-
         <div class="row" style="justify-content:space-between;margin-bottom:15px">
-
-          <input
-            id="orderSearch"
-            class="search"
-            style="max-width:300px"
-            placeholder="Search order, customer or shop...">
-
+          <input id="orderSearch" class="search" style="max-width:300px" placeholder="Search order, customer or shop...">
           <select id="orderStatusFilter" class="search" style="max-width:190px">
             <option value="all">All statuses</option>
             <option value="Order Placed">Order Placed</option>
             <option value="Picking in Progress">Picking in Progress</option>
             <option value="Packing Complete">Packing Complete</option>
+            <option value="Out for Delivery">Out for Delivery</option>
             <option value="Ready for Pickup">Ready for Pickup</option>
             <option value="Accepted">Accepted</option>
             <option value="Picked Up">Picked Up</option>
@@ -538,219 +197,105 @@ td{color:var(--text)}
             <option value="Cancelled">Cancelled</option>
             <option value="Rejected">Rejected</option>
           </select>
-
         </div>
-
         <div id="ordersTable"></div>
-
       </div>
-
     </section>
 
-    <!-- SHOPKEEPERS -->
-
     <section id="page-shops" class="page">
-
       <div class="card">
-
         <div class="section-head">
           <h2>Registered Shopkeepers</h2>
           <span class="badge" id="shopCount">0 Shops</span>
         </div>
-
         <div id="shopsTable"></div>
-
       </div>
-
     </section>
 
-    <!-- DELIVERY PARTNERS -->
-
     <section id="page-partners" class="page">
-
       <div class="card">
-
         <div class="section-head">
           <h2>Delivery Partners</h2>
           <span class="badge" id="partnerCount">0 Partners</span>
         </div>
-
         <div id="partnersTable"></div>
-
       </div>
-
     </section>
 
-    <!-- EXPENSES -->
-
     <section id="page-expenses" class="page">
-
       <div class="section-head">
         <h2>Platform Expenses</h2>
         <button class="primary" id="addExpenseBtn">+ Add Expense</button>
       </div>
-
       <div class="card" id="expensesTable"></div>
-
     </section>
-
-    <!-- SETTLEMENTS -->
 
     <section id="page-settlements" class="page">
-
-      <div class="notice">
-        Shopkeeper payable is calculated from delivered
-        sales minus commission and recorded payments.
-      </div>
-
+      <div class="notice">Shopkeeper payable is calculated from delivered sales minus commission and recorded payments.</div>
       <div class="card" id="settlementsTable"></div>
-
     </section>
 
-    <!-- REPORTS -->
-
     <section id="page-reports" class="page">
-
       <div class="section-head">
-
         <h2>Business Reports</h2>
-
         <div class="row">
-
           <select id="reportPeriod" class="search" style="width:auto">
             <option value="today">Today</option>
             <option value="month" selected>This Month</option>
             <option value="year">This Year</option>
             <option value="all">All Time</option>
           </select>
-
           <button class="secondary" id="exportCsvBtn">Export CSV</button>
-
         </div>
-
       </div>
 
       <div class="stats">
-
-        <div class="card">
-          <div class="stat-title">Orders</div>
-          <div class="stat-value" id="reportOrders">0</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Delivered Sales</div>
-          <div class="stat-value" id="reportSales">₹0</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Commission</div>
-          <div class="stat-value" id="reportCommission">₹0</div>
-        </div>
-
-        <div class="card">
-          <div class="stat-title">Platform Profit</div>
-          <div class="stat-value" id="reportProfit">₹0</div>
-        </div>
-
+        <div class="card"><div class="stat-title">Orders</div><div class="stat-value" id="reportOrders">0</div></div>
+        <div class="card"><div class="stat-title">Delivered Sales</div><div class="stat-value" id="reportSales">₹0</div></div>
+        <div class="card"><div class="stat-title">Commission</div><div class="stat-value" id="reportCommission">₹0</div></div>
+        <div class="card"><div class="stat-title">Platform Profit</div><div class="stat-value" id="reportProfit">₹0</div></div>
       </div>
 
       <div class="card" id="reportDetails"></div>
-
     </section>
-
-    <!-- SETTINGS -->
 
     <section id="page-settings" class="page">
-
       <div class="card" style="max-width:650px">
-
         <h2 style="margin-top:0">Platform Settings</h2>
-
         <div class="field">
           <label>Default Commission (%)</label>
-          <input
-            id="defaultRate"
-            type="number"
-            min="0"
-            max="100"
-            step="0.1">
+          <input id="defaultRate" type="number" min="0" max="100" step="0.1">
         </div>
-
-        <button class="primary" id="saveSettingsBtn">
-          Save Settings
-        </button>
-
+        <button class="primary" id="saveSettingsBtn">Save Settings</button>
         <hr style="border:0;border-top:1px solid var(--border);margin:23px 0">
-
         <h3>Data Backup</h3>
-
-        <p class="muted" style="font-size:13px">
-          Download a backup of this browser's local admin data.
-        </p>
-
-        <button class="secondary" id="backupBtn">
-          Download Backup
-        </button>
-
+        <p class="muted" style="font-size:13px">Download a backup of this browser's local admin data.</p>
+        <button class="secondary" id="backupBtn">Download Backup</button>
       </div>
-
     </section>
-
   </main>
 
-  <!-- MOBILE NAVIGATION -->
-
   <nav class="mobile-nav" id="mobileNav">
-
     <button class="active" data-page="dashboard">▦<br>Home</button>
     <button data-page="orders">▤<br>Orders</button>
     <button data-page="shops">▣<br>Shops</button>
     <button data-page="partners">♙<br>Partners</button>
     <button data-page="settlements">₹<br>Finance</button>
     <button data-page="settings">⚙<br>Settings</button>
-
   </nav>
-
 </div>
-
-<!-- MODALS -->
 
 <div id="modalRoot"></div>
 
 <script type="module">
-
 "use strict";
 
-/* =========================================
-   1. FIREBASE IMPORTS
-========================================= */
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  collection,
-  onSnapshot,
-  writeBatch,
-  addDoc,
-  deleteDoc,
-  updateDoc,
-  serverTimestamp
+  getFirestore, doc, getDoc, collection, onSnapshot,
+  writeBatch, addDoc, deleteDoc, updateDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-
-/* =========================================
-   2. FIREBASE CONFIGURATION
-========================================= */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCuSO-U8o1QYUSR2Ay-mBb7orjgLj4H448",
@@ -762,718 +307,307 @@ const firebaseConfig = {
 };
 
 const firebaseApp = initializeApp(firebaseConfig, "GaonBazaarAdmin");
-
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
-console.log("GaonBazaar Firebase Connected");
-
-/* =========================================
-   3. GENERAL HELPERS
-========================================= */
-
 const $ = id => document.getElementById(id);
 
-const money = value =>
-  "₹" + Number(value || 0).toLocaleString("en-IN", {
-    maximumFractionDigits: 2
-  });
+const money = value => "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
 const today = () => {
   const d = new Date();
   const offset = d.getTimezoneOffset();
-  return new Date(d.getTime() - offset * 60000)
-    .toISOString().slice(0,10);
+  return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 10);
 };
 
-const safe = value =>
-  String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+const extractDateStr = raw => {
+  if (!raw) return "";
+  if (raw?.toDate) return raw.toDate().toISOString().slice(0, 10);
+  if (typeof raw === "object" && typeof raw.seconds === "number") {
+    return new Date(raw.seconds * 1000).toISOString().slice(0, 10);
+  }
+  return String(raw).slice(0, 10);
+};
 
-function emptyData(){
+const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+function emptyData() {
   return {
-    settings:{defaultRate:5},
-    shops:[],
-    partners:[],
-    orders:[],
-    users:[],
-    expenses:[],
-    settlements:[]
+    settings: { defaultRate: 5 },
+    shops: [], partners: [], orders: [], users: [], expenses: [], settlements: []
   };
 }
 
-/* =========================================
-   4. APPLICATION DATA
-========================================= */
-
 const STORAGE_KEY = "gaonbazaar_owner_v3";
 
-function loadData(){
+function loadData() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "null"
-    );
-
-    if(!saved) return emptyData();
-
-    return {
-      ...emptyData(),
-      ...saved,
-      settings:{
-        defaultRate:5,
-        ...(saved.settings || {})
-      }
-    };
-
-  } catch(error) {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!saved) return emptyData();
+    return { ...emptyData(), ...saved, settings: { defaultRate: 5, ...(saved.settings || {}) } };
+  } catch (error) {
     console.error(error);
     return emptyData();
   }
 }
 
 let data = loadData();
-
 let listeners = [];
-
 let authVerified = false;
 
-function saveData(){
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(data)
-  );
-
-  renderAll();
-}
-
-/* =========================================
-   5. STOP FIRESTORE LISTENERS
-========================================= */
-
-function stopFirestoreSync(){
-
+function stopFirestoreSync() {
   listeners.forEach(unsubscribe => {
-    try {
-      unsubscribe();
-    } catch(error) {
-      console.error(error);
-    }
+    try { unsubscribe(); } catch (error) { console.error(error); }
   });
-
   listeners = [];
-
-  console.log("Firestore listeners stopped");
 }
 
-/* =========================================
-   6. LIVE FIRESTORE DATA
-========================================= */
-
-function startFirestoreSync(){
-
-  stopFirestoreSync();
-
-  if(!auth.currentUser || !authVerified) return;
-
-  console.log("Starting Admin Firestore Sync");
-
-  // SHOPS
-
-  const shopsListener = onSnapshot(
-    collection(db,"shops"),
-
-    snapshot => {
-
-      data.shops = snapshot.docs.map(item => ({
-        ...item.data(),
-        id:item.id
-      }));
-
-      renderAll();
-
-      console.log("Shops:",data.shops.length);
-
-    },
-
-    error => {
-      console.error("Shops Sync Error:",error);
-      showError("Shops",error);
-    }
-  );
-
-  listeners.push(shopsListener);
-
-  // ORDERS
-
-  const ordersListener = onSnapshot(
-    collection(db,"orders"),
-
-    snapshot => {
-
-      data.orders = snapshot.docs.map(item => {
-
-        const order = item.data();
-
-        let orderDate = "";
-
-        if(order.createdAt?.toDate){
-          orderDate = order.createdAt.toDate()
-            .toISOString().slice(0,10);
-        } else if(order.createdAt){
-          orderDate = String(order.createdAt).slice(0,10);
-        }
-
-        return {
-          ...order,
-          id:item.id,
-
-          amount:Number(
-            order.subtotal ?? order.total ?? 0
-          ),
-
-          deliveryCharge:Number(
-            order.deliveryFee ?? order.deliveryCharge ?? 0
-          ),
-
-          payout:Number(order.payout || 0),
-
-          date:orderDate || order.date || "",
-
-          status:order.status || "Order Placed"
-        };
-
-      });
-
-      renderAll();
-
-      console.log("Orders:",data.orders.length);
-
-    },
-
-    error => {
-      console.error("Orders Sync Error:",error);
-      showError("Orders",error);
-    }
-  );
-
-  listeners.push(ordersListener);
-
-  // DELIVERY PARTNERS
-
-  const partnersListener = onSnapshot(
-    collection(db,"deliveryPartners"),
-
-    snapshot => {
-
-      data.partners = snapshot.docs.map(item => ({
-        ...item.data(),
-        id:item.id
-      }));
-
-      renderAll();
-
-      console.log("Delivery Partners:",data.partners.length);
-
-    },
-
-    error => {
-      console.error("Partners Sync Error:",error);
-      showError("Delivery Partners",error);
-    }
-  );
-
-  listeners.push(partnersListener);
-
-  // USERS
-
-  const usersListener = onSnapshot(
-    collection(db,"users"),
-
-    snapshot => {
-
-      data.users = snapshot.docs.map(item => ({
-        ...item.data(),
-        id:item.id
-      }));
-
-      renderAll();
-
-      console.log("Users:",data.users.length);
-
-    },
-
-    error => {
-      console.error("Users Sync Error:",error);
-      showError("Users",error);
-    }
-  );
-
-  listeners.push(usersListener);
-  
-  // EXPENSES SYNC
-
-  const expensesListener = onSnapshot(
-    collection(db,"expenses"),
-    snapshot => {
-      data.expenses = snapshot.docs.map(item => ({
-        ...item.data(),
-        id:item.id
-      }));
-      renderAll();
-    },
-    error => showError("Expenses",error)
-  );
-
-  listeners.push(expensesListener);
-
-  // SETTLEMENTS SYNC
-
-  const settlementsListener = onSnapshot(
-    collection(db,"settlements"),
-    snapshot => {
-      data.settlements = snapshot.docs.map(item => ({
-        ...item.data(),
-        id:item.id
-      }));
-      renderAll();
-    },
-    error => showError("Settlements",error)
-  );
-
-  listeners.push(settlementsListener);
-
-
-}
-
-/* =========================================
-   7. ERROR HANDLING
-========================================= */
-
-function showError(section,error){
-
-  console.error(section,error.code,error.message);
-
-  if(error.code === "permission-denied"){
-    alert(
-      section +
-      " access denied. Please check your Firestore Security Rules."
-    );
+function showError(section, error) {
+  console.error(section, error.code, error.message);
+  if (error.code === "permission-denied") {
+    alert(section + " access denied. Please check your Firestore Security Rules.");
   }
-
 }
 
-/* =========================================
-   8. ADMIN LOGIN
-========================================= */
+function startFirestoreSync() {
+  stopFirestoreSync();
+  if (!auth.currentUser || !authVerified) return;
 
-$("loginForm").addEventListener("submit",async event => {
+  listeners.push(onSnapshot(collection(db, "shops"), snapshot => {
+    data.shops = snapshot.docs.map(item => ({ ...item.data(), id: item.id }));
+    renderAll();
+  }, error => showError("Shops", error)));
 
+  listeners.push(onSnapshot(collection(db, "orders"), snapshot => {
+    data.orders = snapshot.docs.map(item => {
+      const order = item.data();
+      const createdDate = extractDateStr(order.createdAt);
+      return {
+        ...order,
+        id: item.id,
+        amount: Number(order.subtotal ?? order.amount ?? order.total ?? 0),
+        deliveryCharge: Number(order.deliveryFee ?? order.deliveryCharge ?? 0),
+        payout: Number(order.payout || 0),
+        date: order.date || createdDate || "",
+        status: order.status || "Order Placed"
+      };
+    });
+    renderAll();
+  }, error => showError("Orders", error)));
+
+  listeners.push(onSnapshot(collection(db, "deliveryPartners"), snapshot => {
+    data.partners = snapshot.docs.map(item => ({ ...item.data(), id: item.id }));
+    renderAll();
+  }, error => showError("Delivery Partners", error)));
+
+  listeners.push(onSnapshot(collection(db, "users"), snapshot => {
+    data.users = snapshot.docs.map(item => ({ ...item.data(), id: item.id }));
+    renderAll();
+  }, error => showError("Users", error)));
+
+  listeners.push(onSnapshot(collection(db, "expenses"), snapshot => {
+    data.expenses = snapshot.docs.map(item => ({ ...item.data(), id: item.id }));
+    renderAll();
+  }, error => showError("Expenses", error)));
+
+  listeners.push(onSnapshot(collection(db, "settlements"), snapshot => {
+    data.settlements = snapshot.docs.map(item => ({ ...item.data(), id: item.id }));
+    renderAll();
+  }, error => showError("Settlements", error)));
+}
+
+$("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
-
   const email = $("loginEmail").value.trim();
   const password = $("loginPassword").value;
-
   const button = $("loginButton");
-
   button.disabled = true;
   button.textContent = "Logging in...";
-
   try {
-
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-  } catch(error) {
-
-    console.error("Login Error:",error);
-
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    console.error("Login Error:", error);
     alert("Login failed: " + error.message);
-
   } finally {
-
     button.disabled = false;
     button.textContent = "Login to Dashboard";
-
   }
-
 });
 
-/* =========================================
-   9. ADMIN ROLE VERIFICATION
-========================================= */
-
-function showApp(){
-
+function showApp() {
   $("loginScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
-
   renderAll();
-
   startFirestoreSync();
-
 }
 
-onAuthStateChanged(auth,async user => {
-
+onAuthStateChanged(auth, async user => {
   authVerified = false;
-
-  if(!user){
-
+  if (!user) {
     stopFirestoreSync();
-
     $("app").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
-
     return;
-
   }
 
   try {
-
-    const adminRef = doc(db,"users",user.uid);
-
-    const adminSnap = await getDoc(adminRef);
-
-    if(!adminSnap.exists()){
-
+    const adminSnap = await getDoc(doc(db, "users", user.uid));
+    if (!adminSnap.exists()) {
       alert("Admin profile not found in Firestore.");
-
       await signOut(auth);
-
       return;
-
     }
-
     const adminData = adminSnap.data();
-
-    console.log("Admin UID:",user.uid);
-    console.log("Admin Profile:",adminData);
-
-    if(
-      String(adminData.role || "")
-      .trim()
-      .toLowerCase() !== "admin"
-    ){
-
+    if (String(adminData.role || "").trim().toLowerCase() !== "admin") {
       alert("Access Denied: This account is not an Admin.");
-
       await signOut(auth);
-
       return;
-
     }
-
     authVerified = true;
-
-    console.log("Admin Verified Successfully");
-
     showApp();
-
-  } catch(error){
-
-    console.error("Admin Verification Error:",error);
-
-    alert(
-      "Admin verification failed: " +
-      error.message
-    );
-
+  } catch (error) {
+    console.error("Admin Verification Error:", error);
+    alert("Admin verification failed: " + error.message);
     stopFirestoreSync();
-
     await signOut(auth);
-
   }
-
 });
 
-/* =========================================
-   10. LOGOUT
-========================================= */
-
-$("logoutBtn").addEventListener("click",async()=>{
-
+$("logoutBtn").addEventListener("click", async () => {
   try {
-
     authVerified = false;
-
     stopFirestoreSync();
-
     await signOut(auth);
-
-  } catch(error){
-
+  } catch (error) {
     console.error(error);
-
     alert("Logout failed: " + error.message);
-
   }
-
 });
 
-// =========================================
-// 11. BUSINESS CALCULATIONS
-// =========================================
-
-function isDelivered(order){
+function isDelivered(order) {
   return String(order.status || "").toLowerCase() === "delivered"
-  || String(order.deliveryStatus || "").toLowerCase() === "delivered";
+    || String(order.deliveryStatus || "").toLowerCase() === "delivered";
 }
 
-function orderAmount(order){
+function orderAmount(order) {
   return Number(order.subtotal ?? order.amount ?? order.total ?? 0);
 }
 
-function commissionRate(shop){
-
+function commissionRate(shop) {
   const rate = shop && shop.commissionRate !== undefined
     ? Number(shop.commissionRate)
     : Number(data.settings.defaultRate || 0);
-
-  return Math.max(0,Math.min(100,rate));
-
+  return Math.max(0, Math.min(100, rate));
 }
 
-function commissionFor(order){
-
-  if(order.commission !== undefined){
-    return Number(order.commission);
-  }
-
+function commissionFor(order) {
+  if (order.commission !== undefined) return Number(order.commission);
   const shop = data.shops.find(s => s.id === order.shopId);
-
   return orderAmount(order) * commissionRate(shop) / 100;
-
 }
 
-function payoutFor(order){
+function payoutFor(order) {
   return Number(order.payout || 0);
 }
 
-function deliveryFor(order){
+function deliveryFor(order) {
   return Number(order.deliveryCharge ?? order.deliveryFee ?? 0);
 }
 
-function sum(list,fn){
-  return list.reduce(
-    (total,item) => total + Number(fn(item) || 0),
-    0
-  );
+function sum(list, fn) {
+  return list.reduce((total, item) => total + Number(fn(item) || 0), 0);
 }
 
-function deliveredOrders(list = data.orders){
+function deliveredOrders(list = data.orders) {
   return list.filter(isDelivered);
 }
 
-function platformExpenses(list = data.expenses){
-  return sum(list,e => e.amount);
+function platformExpenses(list = data.expenses) {
+  return sum(list, e => e.amount);
 }
 
-function platformProfit(list = data.orders,expenseList = data.expenses){
-
-  const done = deliveredOrders(list);
-
-  return sum(
-    done,
-    o => commissionFor(o) + deliveryFor(o) - payoutFor(o)
-  ) - platformExpenses(expenseList);
-
+function shopDue(shop) {
+  const done = deliveredOrders().filter(o => o.shopId === shop.id);
+  const sales = sum(done, orderAmount);
+  const commission = sum(done, commissionFor);
+  const paid = data.settlements.filter(s => s.shopId === shop.id).reduce((a, s) => a + Number(s.amount || 0), 0);
+  return { sales, commission, paid, due: sales - commission - paid };
 }
 
-function shopDue(shop){
-
-  const done = deliveredOrders().filter(
-    o => o.shopId === shop.id
-  );
-
-  const sales = sum(done,orderAmount);
-  const commission = sum(done,commissionFor);
-
-  const paid = data.settlements
-    .filter(s => s.shopId === shop.id)
-    .reduce((a,s) => a + Number(s.amount || 0),0);
-
-  return {
-    sales,
-    commission,
-    paid,
-    due:sales-commission-paid
-  };
-
-}
-
-function shopName(id){
-
+function shopName(id) {
   const shop = data.shops.find(s => s.id === id);
-
   return shop?.name || shop?.shopName || "Unknown Shop";
-
 }
 
-function partnerName(order){
-
-  const partner = data.partners.find(
-    p => p.id === (order.deliveryPartnerUid || order.partnerId)
-  );
-
+function partnerName(order) {
+  const partner = data.partners.find(p => p.id === (order.deliveryPartnerUid || order.partnerId));
   return partner?.name || order.deliveryPartnerName || "Not Assigned";
-
 }
 
-// =========================================
-// 12. TABLE HELPERS
-// =========================================
-
-function tableHTML(headers,rows){
-
-  if(!rows.length){
-
-    return `
-      <div class="empty">
-        <strong>No records found</strong>
-        Records will appear here when data is available.
-      </div>
-    `;
-
+function tableHTML(headers, rows) {
+  if (!rows.length) {
+    return `<div class="empty"><strong>No records found</strong>Records will appear here when data is available.</div>`;
   }
-
   return `
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            ${headers.map(h => `<th>${h}</th>`).join("")}
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map(row => `
-            <tr>
-              ${row.map(cell => `<td>${cell}</td>`).join("")}
-            </tr>
-          `).join("")}
-        </tbody>
+        <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
       </table>
     </div>
   `;
-
 }
 
-function statusBadge(status){
-
+function statusBadge(status) {
   const s = String(status || "Pending");
-
   let cls = "";
-
-  if(
-    ["Cancelled","Rejected","Order Rejected"].includes(s)
-  ){
-    cls = "red";
-  } else if(
-    !["Delivered","Approved","Active","Settled"].includes(s)
-  ){
-    cls = "orange";
-  }
-
+  if (["Cancelled", "Rejected", "Order Rejected"].includes(s)) cls = "red";
+  else if (!["Delivered", "Approved", "Active", "Settled"].includes(s)) cls = "orange";
   return `<span class="badge ${cls}">${safe(s)}</span>`;
-
 }
 
-// =========================================
-// 13. NAVIGATION
-// =========================================
-
-function showPage(name){
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
   const page = $("page-" + name);
-
-  if(page){
-    page.classList.add("active");
-  }
-
+  if (page) page.classList.add("active");
   document.querySelectorAll("[data-page]").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === name
-    );
+    button.classList.toggle("active", button.dataset.page === name);
   });
 
   const titles = {
-    dashboard:"Dashboard",
-    orders:"Orders & Sales",
-    shops:"Shopkeepers",
-    partners:"Delivery Partners",
-    expenses:"Platform Expenses",
-    settlements:"Settlements",
-    reports:"Business Reports",
-    settings:"Settings"
+    dashboard: "Dashboard", orders: "Orders & Sales", shops: "Shopkeepers",
+    partners: "Delivery Partners", expenses: "Platform Expenses", settlements: "Settlements",
+    reports: "Business Reports", settings: "Settings"
   };
-
   $("pageTitle").textContent = titles[name] || "Dashboard";
 
-  if(name === "dashboard") renderDashboard();
-  if(name === "orders") renderOrders();
-  if(name === "shops") renderShops();
-  if(name === "partners") renderPartners();
-  if(name === "expenses") renderExpenses();
-  if(name === "settlements") renderSettlements();
-  if(name === "reports") renderReports();
-
+  if (name === "dashboard") renderDashboard();
+  if (name === "orders") renderOrders();
+  if (name === "shops") renderShops();
+  if (name === "partners") renderPartners();
+  if (name === "expenses") renderExpenses();
+  if (name === "settlements") renderSettlements();
+  if (name === "reports") renderReports();
 }
 
 document.querySelectorAll("[data-page]").forEach(button => {
-
-  button.addEventListener("click",() => {
-    showPage(button.dataset.page);
-  });
-
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
-
 document.querySelectorAll("[data-go]").forEach(button => {
-
-  button.addEventListener("click",() => {
-    showPage(button.dataset.go);
-  });
-
+  button.addEventListener("click", () => showPage(button.dataset.go));
 });
+$("menuBtn").addEventListener("click", () => $("mobileNav").scrollIntoView({ behavior: "smooth", block: "end" }));
 
-$("menuBtn").addEventListener("click",() => {
-
-  $("mobileNav").scrollIntoView({
-    behavior:"smooth",
-    block:"end"
-  });
-
-});
-
-// =========================================
-// 14. DASHBOARD
-// =========================================
-
-function renderDashboard(){
-
+function renderDashboard() {
   const done = deliveredOrders();
-
-  const sales = sum(done,orderAmount);
-  const commission = sum(done,commissionFor);
-  const delivery = sum(done,deliveryFor);
-  const payout = sum(done,payoutFor);
+  const sales = sum(done, orderAmount);
+  const commission = sum(done, commissionFor);
+  const delivery = sum(done, deliveryFor);
+  const payout = sum(done, payoutFor);
   const expenses = platformExpenses();
-
-  const pending = sum(
-    data.shops,
-    shop => Math.max(0,shopDue(shop).due)
-  );
+  const pending = sum(data.shops, shop => Math.max(0, shopDue(shop).due));
 
   $("statOrders").textContent = data.orders.length;
   $("statSales").textContent = money(sales);
@@ -1481,22 +615,15 @@ function renderDashboard(){
   $("statDelivery").textContent = money(delivery);
   $("statPayout").textContent = money(payout);
   $("statExpenses").textContent = money(expenses);
-
-  $("statProfit").textContent = money(
-    commission + delivery - payout - expenses
-  );
-
+  $("statProfit").textContent = money(commission + delivery - payout - expenses);
   $("statPending").textContent = money(pending);
 
   const recent = [...data.orders]
-    .sort((a,b) =>
-      String(b.date || "").localeCompare(String(a.date || ""))
-    )
-    .slice(0,6);
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+    .slice(0, 6);
 
   $("recentOrders").innerHTML = tableHTML(
-    ["Order ID","Customer","Shop","Amount","Status","Date"],
-
+    ["Order ID", "Customer", "Shop", "Amount", "Status", "Date"],
     recent.map(o => [
       safe(o.id),
       safe(o.customerName || o.name || "Customer"),
@@ -1506,22 +633,13 @@ function renderDashboard(){
       safe(o.date || "—")
     ])
   );
-
 }
 
-// =========================================
-// 15. ORDERS
-// =========================================
-
-function renderOrders(){
-
-  const search = ($("orderSearch").value || "")
-    .toLowerCase();
-
+function renderOrders() {
+  const search = ($("orderSearch").value || "").toLowerCase();
   const status = $("orderStatusFilter").value;
 
   const filtered = data.orders.filter(o => {
-
     const text = (
       String(o.id || "") + " " +
       String(o.customerName || "") + " " +
@@ -1529,1191 +647,54 @@ function renderOrders(){
       shopName(o.shopId) + " " +
       partnerName(o)
     ).toLowerCase();
-
-    return text.includes(search) &&
-      (status === "all" || o.status === status);
-
+    return text.includes(search) && (status === "all" || o.status === status);
   });
 
   $("ordersTable").innerHTML = tableHTML(
-
-    [
-      "Order ID",
-      "Customer",
-      "Shop",
-      "Order Amount",
-      "Delivery Charge",
-      "Commission",
-      "Partner",
-      "Status",
-      "Date"
-    ],
-
+    ["Order ID", "Customer", "Shop", "Order Amount", "Delivery Charge", "Commission", "Partner", "Status", "Date"],
     filtered.map(o => [
-
       safe(o.id),
-
       safe(o.customerName || o.name || "—"),
-
       safe(shopName(o.shopId)),
-
       money(orderAmount(o)),
-
       money(deliveryFor(o)),
-
       money(commissionFor(o)),
-
       safe(partnerName(o)),
-
       statusBadge(o.status),
-
       safe(o.date || "—")
-
     ])
-
   );
-
 }
 
-$("orderSearch").addEventListener("input",renderOrders);
+$("orderSearch").addEventListener("input", renderOrders);
+$("orderStatusFilter").addEventListener("change", renderOrders);
 
-$("orderStatusFilter").addEventListener(
-  "change",
-  renderOrders
-);
-
-// =========================================
-// 16. SHOPKEEPER APPROVAL
-// =========================================
-
-async function updateShopApproval(shopId,newStatus){
-
+async function updateShopApproval(shopId, newStatus) {
   const shop = data.shops.find(s => s.id === shopId);
+  if (!shop) return alert("Shop record not found.");
+  if (!shop.ownerUid) return alert("Shop owner UID is missing.");
+  if (!confirm(`Are you sure you want to ${newStatus}${shop.name || shop.shopName || "this shop"}?`)) return;
 
-  if(!shop){
-    alert("Shop record not found.");
-    return;
-  }
-
-  if(!shop.ownerUid){
-    alert("Shop owner UID is missing.");
-    return;
-  }
-
-  if(!confirm(
-    `Are you sure you want to ${newStatus} ${shop.name || shop.shopName || "this shop"}?`
-  )){
-    return;
-  }
-
-  try{
-
-    const shopRef = doc(db,"shops",shopId);
-    const userRef = doc(db,"users",shop.ownerUid);
-
+  try {
     const batch = writeBatch(db);
-
-    batch.update(shopRef,{
-      status:newStatus,
-      updatedAt:serverTimestamp()
-    });
-
-    batch.update(userRef,{
-      status:newStatus,
-      updatedAt:serverTimestamp()
-    });
-
+    batch.update(doc(db, "shops", shopId), { status: newStatus, updatedAt: serverTimestamp() });
+    batch.update(doc(db, "users", shop.ownerUid), { status: newStatus, updatedAt: serverTimestamp() });
     await batch.commit();
-
     alert("Shop " + newStatus + " successfully.");
-
-  }catch(error){
-
-    console.error("Shop Approval Error:",error);
-
+  } catch (error) {
+    console.error("Shop Approval Error:", error);
     alert("Shop update failed: " + error.message);
-
   }
-
 }
 
-// =========================================
-// 17. SHOPKEEPER LIST
-// =========================================
-
-function renderShops(){
-
-  $("shopCount").textContent =
-    data.shops.length + " Shops";
-
+function renderShops() {
+  $("shopCount").textContent = data.shops.length + " Shops";
   $("shopsTable").innerHTML = tableHTML(
-
-    [
-      "Shop Name",
-      "Owner",
-      "Phone",
-      "Commission",
-      "Delivered Sales",
-      "Payable",
-      "Status",
-      "Action"
-    ],
-
+    ["Shop Name", "Owner", "Phone", "Commission", "Delivered Sales", "Payable", "Status", "Action"],
     data.shops.map(shop => {
-
       const due = shopDue(shop);
-
-      const status = String(
-        shop.status || "Pending Approval"
-      ).toLowerCase();
-
+      const status = String(shop.status || "Pending Approval").toLowerCase();
       let actions = "";
 
-      if(
-        status === "pending approval" ||
-        status === "pending"
-      ){
-
-        actions = `
-          <button class="primary"
-            data-approve-shop="${safe(shop.id)}">
-            Approve
-          </button>
-
-          <button class="danger"
-            data-reject-shop="${safe(shop.id)}">
-            Reject
-          </button>
-        `;
-
-      }else if(
-        status === "approved" ||
-        status === "active"
-      ){
-
-        actions = `
-          <span class="badge">Approved</span>
-
-          <button class="danger"
-            data-reject-shop="${safe(shop.id)}">
-            Reject
-          </button>
-        `;
-
-      }else if(status === "rejected"){
-
-        actions = `
-          <span class="badge red">Rejected</span>
-
-          <button class="primary"
-            data-approve-shop="${safe(shop.id)}">
-            Approve
-          </button>
-        `;
-
-      }
-
-      return [
-
-        safe(shop.name || shop.shopName || "—"),
-
-        safe(shop.ownerName || shop.owner || "—"),
-
-        safe(shop.phone || "—"),
-
-        commissionRate(shop) + "%",
-
-        money(due.sales),
-
-        money(due.due),
-
-        statusBadge(shop.status || "Pending Approval"),
-
-        `
-          <div class="row">
-            ${actions}
-
-            <button class="secondary"
-              data-commission="${safe(shop.id)}">
-              Commission
-            </button>
-          </div>
-        `
-
-      ];
-
-    })
-
-  );
-
-  $("shopsTable")
-    .querySelectorAll("[data-approve-shop]")
-    .forEach(button => {
-
-      button.addEventListener("click",() => {
-        updateShopApproval(
-          button.dataset.approveShop,
-          "Approved"
-        );
-      });
-
-    });
-
-  $("shopsTable")
-    .querySelectorAll("[data-reject-shop]")
-    .forEach(button => {
-
-      button.addEventListener("click",() => {
-        updateShopApproval(
-          button.dataset.rejectShop,
-          "Rejected"
-        );
-      });
-
-    });
-
-  $("shopsTable")
-    .querySelectorAll("[data-commission]")
-    .forEach(button => {
-
-      button.addEventListener("click",() => {
-        editCommission(button.dataset.commission);
-      });
-
-    });
-
-}
-
-// =========================================
-// 18. EDIT SHOP COMMISSION
-// =========================================
-
-function editCommission(id){
-
-  const shop = data.shops.find(s => s.id === id);
-
-  if(!shop) return;
-
-  openModal(
-    "Shop Commission",
-
-    `
-      <div class="field">
-        <label>Shop Name</label>
-        <input value="${safe(shop.name || shop.shopName)}" disabled>
-      </div>
-
-      <div class="field">
-        <label>Commission Percentage</label>
-        <input
-          id="commissionInput"
-          type="number"
-          min="0"
-          max="100"
-          step="0.1"
-          value="${commissionRate(shop)}">
-      </div>
-    `,
-
-    async () => {
-
-      const rate = Number($("commissionInput").value);
-
-      if(!Number.isFinite(rate) || rate < 0 || rate > 100){
-        alert("Enter commission between 0 and 100.");
-        return false;
-      }
-
-      try{
-
-        await updateDoc(
-          doc(db,"shops",id),
-          {
-            commissionRate:rate,
-            updatedAt:serverTimestamp()
-          }
-        );
-
-        alert("Commission updated successfully.");
-
-        return true;
-
-      }catch(error){
-
-        console.error(error);
-
-        alert("Commission update failed: " + error.message);
-
-        return false;
-
-      }
-
-    }
-  );
-
-}
-
-// =========================================
-// 19. DELIVERY PARTNER APPROVAL
-// =========================================
-
-async function updatePartnerStatus(partnerId,newStatus){
-
-  if(!confirm(
-    "Are you sure you want to " + newStatus + " this delivery partner?"
-  )){
-    return;
-  }
-
-  try{
-
-    await updateDoc(
-      doc(db,"deliveryPartners",partnerId),
-      {
-        status:newStatus,
-        updatedAt:serverTimestamp()
-      }
-    );
-
-    alert("Delivery partner " + newStatus + " successfully.");
-
-  }catch(error){
-
-    console.error(error);
-
-    alert("Partner update failed: " + error.message);
-
-  }
-
-}
-
-// =========================================
-// 20. DELIVERY PARTNER LIST
-// =========================================
-
-function renderPartners(){
-
-  $("partnerCount").textContent =
-    data.partners.length + " Partners";
-
-  $("partnersTable").innerHTML = tableHTML(
-
-    [
-      "Partner Name",
-      "Phone",
-      "Vehicle",
-      "Completed Deliveries",
-      "Total Payout",
-      "Status",
-      "Action"
-    ],
-
-    data.partners.map(p => {
-
-      const orders = data.orders.filter(o => {
-
-        const partnerId =
-          o.deliveryPartnerUid || o.partnerId;
-
-        return partnerId === p.id && isDelivered(o);
-
-      });
-
-      const status = String(
-        p.status || "Pending Approval"
-      ).toLowerCase();
-
-      let action = "";
-
-      if(status === "pending approval" || status === "pending"){
-
-        action = `
-          <button class="primary"
-            data-approve-partner="${safe(p.id)}">
-            Approve
-          </button>
-
-          <button class="danger"
-            data-reject-partner="${safe(p.id)}">
-            Reject
-          </button>
-        `;
-
-      }else if(status === "approved" || status === "active"){
-
-        action = `
-          <span class="badge">Approved</span>
-
-          <button class="danger"
-            data-reject-partner="${safe(p.id)}">
-            Reject
-          </button>
-        `;
-
-      }else if(status === "rejected"){
-
-        action = `
-          <button class="primary"
-            data-approve-partner="${safe(p.id)}">
-            Approve
-          </button>
-        `;
-
-      }
-
-      return [
-
-        safe(p.name || p.fullName || "—"),
-
-        safe(p.phone || "—"),
-
-        safe(p.vehicle || p.vehicleType || "—"),
-
-        orders.length,
-
-        money(sum(orders,payoutFor)),
-
-        statusBadge(p.status || "Pending Approval"),
-
-        action
-
-      ];
-
-    })
-
-  );
-
-  $("partnersTable")
-    .querySelectorAll("[data-approve-partner]")
-    .forEach(button => {
-
-      button.addEventListener("click",() => {
-        updatePartnerStatus(
-          button.dataset.approvePartner,
-          "Approved"
-        );
-      });
-
-    });
-
-  $("partnersTable")
-    .querySelectorAll("[data-reject-partner]")
-    .forEach(button => {
-
-      button.addEventListener("click",() => {
-        updatePartnerStatus(
-          button.dataset.rejectPartner,
-          "Rejected"
-        );
-      });
-
-    });
-
-}
-
-
-// =========================================
-// 21. MODAL SYSTEM
-// =========================================
-
-function openModal(title,body,onSave){
-
-  $("modalRoot").innerHTML = `
-
-    <div class="modal-backdrop" id="modalBackdrop">
-
-      <div class="modal">
-
-        <h2>${safe(title)}</h2>
-
-        <div>${body}</div>
-
-        <div class="modal-actions">
-
-          <button class="secondary" id="modalCancel">
-            Cancel
-          </button>
-
-          <button class="primary" id="modalSave">
-            Save
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  `;
-
-  $("modalCancel").onclick = closeModal;
-
-  $("modalBackdrop").addEventListener("click",event => {
-
-    if(event.target.id === "modalBackdrop"){
-      closeModal();
-    }
-
-  });
-
-  $("modalSave").onclick = async () => {
-
-    const button = $("modalSave");
-
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    try{
-
-      const result = await onSave();
-
-      if(result !== false){
-        closeModal();
-      }
-
-    }catch(error){
-
-      console.error(error);
-
-      alert("Operation failed: " + error.message);
-
-    }finally{
-
-      if($("modalSave")){
-        $("modalSave").disabled = false;
-        $("modalSave").textContent = "Save";
-      }
-
-    }
-
-  };
-
-}
-
-function closeModal(){
-  $("modalRoot").innerHTML = "";
-}
-
-// =========================================
-// 22. ADD PLATFORM EXPENSE
-// =========================================
-
-$("addExpenseBtn").addEventListener("click",() => {
-
-  openModal(
-
-    "Add Platform Expense",
-
-    `
-
-      <div class="field">
-        <label>Expense Category</label>
-
-        <select id="expenseCategory">
-          <option>Marketing</option>
-          <option>Software</option>
-          <option>Operations</option>
-          <option>Salary</option>
-          <option>Office</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Description</label>
-
-        <input
-          id="expenseDescription"
-          placeholder="Enter expense details">
-      </div>
-
-      <div class="field">
-        <label>Amount (₹)</label>
-
-        <input
-          id="expenseAmount"
-          type="number"
-          min="0.01"
-          step="0.01"
-          required>
-      </div>
-
-      <div class="field">
-        <label>Date</label>
-
-        <input
-          id="expenseDate"
-          type="date"
-          value="${today()}">
-      </div>
-
-    `,
-
-    async () => {
-
-      const amount = Number($("expenseAmount").value);
-
-      if(!Number.isFinite(amount) || amount <= 0){
-
-        alert("Enter a valid expense amount.");
-
-        return false;
-
-      }
-
-      const expense = {
-
-        category:$("expenseCategory").value,
-
-        description:$("expenseDescription").value.trim(),
-
-        amount,
-
-        date:$("expenseDate").value || today(),
-
-        createdAt:serverTimestamp()
-
-      };
-
-      await addDoc(
-        collection(db,"expenses"),
-        expense
-      );
-
-      alert("Expense saved successfully.");
-
-      return true;
-
-    }
-
-  );
-
-});
-
-// =========================================
-// 23. RENDER EXPENSES
-// =========================================
-
-function renderExpenses(){
-
-  $("expensesTable").innerHTML = tableHTML(
-
-    [
-      "Date",
-      "Category",
-      "Description",
-      "Amount",
-      "Action"
-    ],
-
-    data.expenses.map(e => [
-
-      safe(e.date || "—"),
-
-      safe(e.category || "Other"),
-
-      safe(e.description || "—"),
-
-      money(e.amount),
-
-      `
-        <button
-          class="danger"
-          data-delete-expense="${safe(e.id)}">
-          Delete
-        </button>
-      `
-
-    ])
-
-  );
-
-  $("expensesTable")
-    .querySelectorAll("[data-delete-expense]")
-    .forEach(button => {
-
-      button.addEventListener("click",async() => {
-
-        if(!confirm("Delete this expense?")) return;
-
-        try{
-
-          await deleteDoc(
-            doc(db,"expenses",button.dataset.deleteExpense)
-          );
-
-          alert("Expense deleted successfully.");
-
-        }catch(error){
-
-          console.error(error);
-
-          alert("Expense deletion failed: " + error.message);
-
-        }
-
-      });
-
-    });
-
-}
-
-// =========================================
-// 24. SHOP SETTLEMENTS
-// =========================================
-
-function renderSettlements(){
-
-  $("settlementsTable").innerHTML = tableHTML(
-
-    [
-      "Shop",
-      "Delivered Sales",
-      "Commission",
-      "Already Paid",
-      "Balance Due",
-      "Action"
-    ],
-
-    data.shops.map(shop => {
-
-      const due = shopDue(shop);
-
-      return [
-
-        safe(shop.name || shop.shopName || "—"),
-
-        money(due.sales),
-
-        money(due.commission),
-
-        money(due.paid),
-
-        money(due.due),
-
-        due.due > 0
-
-          ? `
-            <button
-              class="primary"
-              data-pay-shop="${safe(shop.id)}">
-              Record Payment
-            </button>
-          `
-
-          : `<span class="badge">Settled</span>`
-
-      ];
-
-    })
-
-  );
-
-  $("settlementsTable")
-    .querySelectorAll("[data-pay-shop]")
-    .forEach(button => {
-
-      button.addEventListener("click",() => {
-
-        recordPayment(button.dataset.payShop);
-
-      });
-
-    });
-
-}
-
-// =========================================
-// 25. RECORD SHOPKEEPER PAYMENT
-// =========================================
-
-function recordPayment(id){
-
-  const shop = data.shops.find(s => s.id === id);
-
-  if(!shop) return;
-
-  const due = shopDue(shop).due;
-
-  if(due <= 0){
-    alert("No pending payment.");
-    return;
-  }
-
-  openModal(
-
-    "Record Shopkeeper Payment",
-
-    `
-
-      <p>
-        Shop:
-        <b>${safe(shop.name || shop.shopName)}</b>
-      </p>
-
-      <p>
-        Current Balance:
-        <b>${money(due)}</b>
-      </p>
-
-      <div class="field">
-
-        <label>Payment Amount (₹)</label>
-
-        <input
-          id="paymentAmount"
-          type="number"
-          min="0.01"
-          max="${due}"
-          step="0.01"
-          value="${due}">
-
-      </div>
-
-      <div class="field">
-
-        <label>Payment Reference</label>
-
-        <input
-          id="paymentReference"
-          placeholder="UPI / Bank reference">
-
-      </div>
-
-      <div class="notice warning">
-        Record this payment only after the actual transfer
-        to the shopkeeper has been completed.
-      </div>
-
-    `,
-
-    async () => {
-
-      const amount = Number($("paymentAmount").value);
-
-      if(
-        !Number.isFinite(amount) ||
-        amount <= 0 ||
-        amount > due
-      ){
-
-        alert("Enter a valid payment amount.");
-
-        return false;
-
-      }
-
-      await addDoc(
-        collection(db,"settlements"),
-        {
-
-          shopId:id,
-
-          shopName:shop.name || shop.shopName || "",
-
-          amount,
-
-          reference:$("paymentReference").value.trim(),
-
-          date:today(),
-
-          createdAt:serverTimestamp()
-
-        }
-      );
-
-      alert("Shopkeeper payment recorded successfully.");
-
-      return true;
-
-    }
-
-  );
-
-}
-
-// =========================================
-// 26. REPORT DATE FILTER
-// =========================================
-
-function dateMatches(date,period){
-
-  if(period === "all") return true;
-
-  const d = String(date || "").slice(0,10);
-
-  const t = today();
-
-  if(period === "today"){
-    return d === t;
-  }
-
-  if(period === "month"){
-    return d.slice(0,7) === t.slice(0,7);
-  }
-
-  if(period === "year"){
-    return d.slice(0,4) === t.slice(0,4);
-  }
-
-  return true;
-
-}
-
-function reportOrders(){
-
-  const period = $("reportPeriod").value;
-
-  return data.orders.filter(o =>
-    dateMatches(o.date,period)
-  );
-
-}
-
-// =========================================
-// 27. BUSINESS REPORTS
-// =========================================
-
-function renderReports(){
-
-  const orders = reportOrders();
-
-  const done = deliveredOrders(orders);
-
-  const expenses = data.expenses.filter(e =>
-    dateMatches(e.date,$("reportPeriod").value)
-  );
-
-  const sales = sum(done,orderAmount);
-
-  const commission = sum(done,commissionFor);
-
-  const delivery = sum(done,deliveryFor);
-
-  const payout = sum(done,payoutFor);
-
-  const expense = platformExpenses(expenses);
-
-  const profit = commission + delivery - payout - expense;
-
-  $("reportOrders").textContent = orders.length;
-
-  $("reportSales").textContent = money(sales);
-
-  $("reportCommission").textContent = money(commission);
-
-  $("reportProfit").textContent = money(profit);
-
-  $("reportDetails").innerHTML = tableHTML(
-
-    ["Business Metric","Amount"],
-
-    [
-
-      ["Total Orders",String(orders.length)],
-
-      ["Delivered Orders",String(done.length)],
-
-      ["Delivered Shop Sales",money(sales)],
-
-      ["Platform Commission",money(commission)],
-
-      ["Delivery Charges Collected",money(delivery)],
-
-      ["Delivery Partner Payout",money(payout)],
-
-      ["Platform Expenses",money(expense)],
-
-      ["Estimated Platform Profit",money(profit)]
-
-    ]
-
-  );
-
-}
-
-$("reportPeriod").addEventListener(
-  "change",
-  renderReports
-);
-
-// =========================================
-// 28. CSV EXPORT
-// =========================================
-
-$("exportCsvBtn").addEventListener("click",() => {
-
-  const orders = reportOrders();
-
-  const rows = [
-
-    [
-      "Order ID",
-      "Customer",
-      "Shop",
-      "Amount",
-      "Delivery Charge",
-      "Commission",
-      "Partner Payout",
-      "Status",
-      "Date"
-    ]
-
-  ];
-
-  orders.forEach(o => {
-
-    rows.push([
-
-      o.id,
-
-      o.customerName || "",
-
-      shopName(o.shopId),
-
-      orderAmount(o),
-
-      deliveryFor(o),
-
-      commissionFor(o),
-
-      payoutFor(o),
-
-      o.status || "",
-
-      o.date || ""
-
-    ]);
-
-  });
-
-  const csv = rows.map(row =>
-
-    row.map(value =>
-
-      '"' + String(value ?? "").replace(/"/g,'""') + '"'
-
-    ).join(",")
-
-  ).join("\n");
-
-  downloadFile(
-    "gaonbazaar-orders-report.csv",
-    "\uFEFF" + csv,
-    "text/csv;charset=utf-8;"
-  );
-
-});
-
-// =========================================
-// 29. DOWNLOAD FILE HELPER
-// =========================================
-
-function downloadFile(filename,content,type){
-
-  const blob = new Blob(
-    [content],
-    {type}
-  );
-
-  const url = URL.createObjectURL(blob);
-
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-
-  document.body.appendChild(a);
-
-  a.click();
-
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url),1000);
-
-}
-
-// =========================================
-// 30. SAVE PLATFORM SETTINGS
-// =========================================
-
-$("saveSettingsBtn").addEventListener("click",() => {
-
-  const rate = Number($("defaultRate").value);
-
-  if(!Number.isFinite(rate) || rate < 0 || rate > 100){
-
-    alert("Commission must be between 0 and 100.");
-
-    return;
-
-  }
-
-  data.settings.defaultRate = rate;
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(data)
-  );
-
-  renderAll();
-
-  alert("Default commission saved in this browser.");
-
-});
-
-// =========================================
-// 31. BACKUP
-// =========================================
-
-$("backupBtn").addEventListener("click",() => {
-
-  downloadFile(
-
-    "gaonbazaar-owner-backup.json",
-
-    JSON.stringify(data,null,2),
-
-    "application/json"
-
-  );
-
-});
-
-// =========================================
-// 32. RENDER ALL SECTIONS
-// =========================================
-
-function renderAll(){
-
-  if(!$("app")) return;
-
-  $("defaultRate").value =
-    data.settings.defaultRate;
-
-  renderDashboard();
-
-  renderOrders();
-
-  renderShops();
-
-  renderPartners();
-
-  renderExpenses();
-
-  renderSettlements();
-
-  renderReports();
-
-}
-
-// =========================================
-// 33. INITIALIZATION
-// =========================================
-
-console.log("GaonBazaar Owner Admin Loaded");
-
-</script>
-
-</body>
-</html>
+      if (status === "pending approval" || status === "pending") {
+        actions = `<button class="primary" data-approve-shop="${safe(shop.id)}">Approve</button><button class="danger" data-reject-shop="${safe(shop.id)}">Reject
